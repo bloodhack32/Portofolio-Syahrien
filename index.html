@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochamad Alfi Syahrin — QA Manual Tester &amp; IT Support</title>
+  <meta name="description" content="Portofolio Mochamad Alfi Syahrin — QA Manual Tester & IT Support dengan pengalaman menguji WMS, TMS (Frex), aplikasi mobile, API Postman, serta membangun internal tooling berbasis Google Apps Script & GitHub Pages." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-weight='800' font-size='14'%3EMAS%3C/text%3E%3C/svg%3E" />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Config Koneksi Backend Apps Script -->
+  <script src="config.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            cardDark: '#111827',
+            indigoGlow: '#6366F1',
+            cyanGlow: '#22D3EE',
+            emeraldStatus: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tema Dasar & Transisi */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-card: rgba(15, 23, 42, 0.08);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+    html.dark {
+      --bg-page: #090D16;
+      --bg-card: #111827;
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    html.dark .ambient-glow {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.10), transparent 32%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.08), transparent 40%);
+    }
+    .ambient-glow {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.07), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.07), transparent 32%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.6); }
+    /* Modal animation */
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-cyan-300">
+  <!-- Ambient Background -->
+  <div class="ambient-glow fixed inset-0 pointer-events-none -z-10"></div>
+
+  <!-- Top Sticky Floating Pill Navbar -->
+  <header class="sticky top-4 z-40 px-4 mb-6">
+    <nav class="max-w-6xl mx-auto rounded-full border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#111827]/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/30 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 pl-1 shrink-0">
+        <div id="navAvatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-indigoGlow to-cyanGlow flex items-center justify-center text-white font-bold text-[11px] shadow-inner">
+          MAS
+        </div>
+        <span id="navBrandName" class="font-semibold text-sm tracking-tight hidden sm:inline">Mochamad Alfi Syahrin</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <a href="#kompetensi" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Kompetensi</a>
+        <a href="#proyek" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Proyek</a>
+        <a href="#pengalaman" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Pengalaman</a>
+        <a href="#pendidikan" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Pendidikan</a>
+        <a href="#simulator" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Simulator SLA</a>
+        <a href="#deploy" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Deploy</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="openEditBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-white/10 hover:border-indigoGlow/50 hover:text-indigoGlow dark:hover:text-cyanGlow transition flex items-center gap-1.5" title="Edit Data Cepat (Lokal)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="hidden sm:inline">Edit Data</span>
+        </button>
+
+        <button id="themeToggle" type="button" aria-label="Ganti Tema" class="p-2 rounded-full border border-slate-200 dark:border-white/10 hover:border-indigoGlow/50 text-slate-600 dark:text-slate-300 transition">
+          <svg class="w-4 h-4 hidden dark:block text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden text-indigoGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a href="#kontak" class="px-3.5 py-1.5 rounded-full bg-indigoGlow hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-sm shadow-indigo-500/30">
+          Kontak
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 space-y-14">
+
+    <!-- 1. HERO BENTO GRID -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <!-- Main Profile Card -->
+      <div class="bento-card md:col-span-8 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-indigoGlow/10 blur-3xl pointer-events-none"></div>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emeraldStatus/10 text-emeraldStatus border border-emeraldStatus/25">
+              <span class="w-2 h-2 rounded-full bg-emeraldStatus animate-pulse"></span>
+              <span id="heroStatus">Open for QA Manual &amp; IT Support Opportunities</span>
+            </div>
+            <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10">
+              <span id="dataSourceDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span id="dataSourceText">Local Data</span>
+            </span>
+          </div>
+
+          <div>
+            <h1 id="heroName" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Mochamad Alfi Syahrin
+            </h1>
+            <p id="heroRole" class="mt-1 text-lg sm:text-xl font-semibold bg-gradient-to-r from-indigoGlow to-cyanGlow bg-clip-text text-transparent">
+              QA Manual Tester &amp; IT Support
+            </p>
+            <p id="heroMeta" class="mt-1.5 text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
+              Bogor, Jawa Barat &bull; +62 812-2322-9092
+            </p>
+          </div>
+
+          <p id="heroBio" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            QA Manual Tester dengan pengalaman hampir 2 tahun menguji Warehouse Management System (WMS), Transportation Management System (TMS), dan aplikasi mobile. Terbiasa merancang test case, menjalankan functional &amp; regression testing, menguji API dengan Postman, serta melaporkan bug dalam lingkungan Agile/Scrum. Didukung latar belakang hampir 5 tahun di IT Support, dokumentasi teknis, pelatihan pengguna, dan pembuatan tools internal berbasis Google Apps Script.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#proyek" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigoGlow hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-md shadow-indigo-500/20">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            Lihat Proyek
+          </a>
+          <button id="heroCopyEmailBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-cyanGlow/60 text-sm font-medium transition">
+            <svg class="w-4 h-4 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Salin Email
+          </button>
+          <a id="heroWaBtn" href="https://wa.me/6281223229092" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-emeraldStatus/60 hover:text-emeraldStatus text-sm font-medium transition">
+            WhatsApp
+          </a>
+          <a href="qa-command-center-demo.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-indigoGlow/35 bg-indigoGlow/5 hover:bg-indigoGlow/15 hover:border-indigoGlow/60 text-indigoGlow dark:text-cyanGlow text-sm font-medium transition">
+            <span>QA Command Center (Demo)</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right KPI Card (2x2 Mini Grid) -->
+      <div class="bento-card md:col-span-4 p-5 sm:p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Ringkasan Profil</h2>
+          <span class="text-[11px] font-mono text-cyanGlow">CV DATA</span>
+        </div>
+        <div id="kpiGrid" class="grid grid-cols-2 gap-3 flex-1">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+
+      <!-- Full-width Tech Stack Bento Strip -->
+      <div class="bento-card md:col-span-12 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
+          <svg class="w-4 h-4 text-indigoGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+          Tools &amp; Keahlian
+        </div>
+        <div id="techStackContainer" class="flex flex-wrap items-center gap-2">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KOMPETENSI & LAYANAN -->
+    <section id="kompetensi" class="scroll-mt-24 space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">Kapabilitas Inti</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Kompetensi &amp; Keahlian</h2>
+        </div>
+      </div>
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- 3. PORTOFOLIO & STUDI KASUS -->
+    <section id="proyek" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">Selected Work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Portofolio &amp; Studi Kasus</h2>
+        </div>
+        <!-- Filter Pills -->
+        <div id="projectFilters" class="flex flex-nowrap items-center gap-1.5 p-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-cardDark/80 self-start md:self-auto shrink-0 max-w-full overflow-x-auto">
+          <button data-filter="Semua" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-indigoGlow text-white">Semua</button>
+          <button data-filter="QA Manual" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigoGlow dark:hover:text-cyanGlow transition">QA Manual</button>
+          <button data-filter="IT Support" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigoGlow dark:hover:text-cyanGlow transition">IT Support</button>
+          <button data-filter="Apps Script" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigoGlow dark:hover:text-cyanGlow transition">Apps Script</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- 4. TIMELINE PENGALAMAN KERJA -->
+    <section id="pengalaman" class="scroll-mt-24 space-y-5">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">Career Path</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Pengalaman Kerja</h2>
+      </div>
+      <div class="bento-card p-6 sm:p-8">
+        <div id="experienceTimeline" class="relative space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-white/10">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENDIDIKAN, SERTIFIKASI & ORGANISASI -->
+    <section id="pendidikan" class="scroll-mt-24 space-y-5">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">Background</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Pendidikan, Sertifikasi &amp; Organisasi</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div id="educationCard" class="bento-card p-6 space-y-4"></div>
+        <div id="certificationsCard" class="bento-card p-6 space-y-4"></div>
+        <div id="organizationsCard" class="bento-card p-6 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. MINI TOOL INTERAKTIF — SIMULATOR PRIORITAS BUG & SLA TIKET IT -->
+    <section id="simulator" class="scroll-mt-24 space-y-5">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">Interactive Tool</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Simulator Prioritas Bug &amp; SLA Tiket IT</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Hitung otomatis tingkat prioritas (P1–P4) dan target SLA berdasarkan Severity serta Dampak Bisnis. Tersimpan di <code class="font-mono text-xs text-cyanGlow">localStorage</code> (dan opsional tersinkron ke Google Sheet jika diaktifkan di <code class="font-mono text-xs text-cyanGlow">config.js</code>).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Form Kalkulator -->
+        <div class="bento-card lg:col-span-5 p-6 space-y-4">
+          <div>
+            <label for="simTitle" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Judul Masalah / Tiket</label>
+            <input id="simTitle" type="text" placeholder="Misal: Printer resi gudang offline / Error 500 saat scan inbound" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div>
+              <label for="simCategory" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Kategori</label>
+              <select id="simCategory" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow">
+                <option value="QA Bug">QA Bug</option>
+                <option value="IT Ticket">IT Ticket</option>
+              </select>
+            </div>
+            <div>
+              <label for="simSeverity" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Severity (Tingkat Keparahan)</label>
+              <select id="simSeverity" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow">
+                <option value="4">Critical (Sistem/Operasional berhenti)</option>
+                <option value="3">High (Fungsi utama terganggu)</option>
+                <option value="2" selected>Medium (Ada workaround)</option>
+                <option value="1">Low (Kosmetik / minor)</option>
+              </select>
+            </div>
+            <div>
+              <label for="simImpact" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Dampak Bisnis</label>
+              <select id="simImpact" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow">
+                <option value="4">Seluruh Perusahaan / Pelanggan</option>
+                <option value="3">Satu Departemen / Tim</option>
+                <option value="2" selected>Beberapa User</option>
+                <option value="1">1 User Individu</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Result Card -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-mono uppercase text-slate-500">Hasil Kalkulasi</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="simResultBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">P3</span>
+                <span id="simResultLabel" class="text-sm font-semibold">Medium</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] font-mono uppercase text-slate-500">Target SLA</p>
+              <p id="simResultSLA" class="text-sm font-mono font-semibold text-indigoGlow dark:text-cyanGlow mt-1">Respon 4 Jam / 24 Jam</p>
+            </div>
+          </div>
+
+          <button id="simAddLogBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigoGlow hover:bg-indigo-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Simpan ke Log
+          </button>
+        </div>
+
+        <!-- Daftar Log -->
+        <div class="bento-card lg:col-span-7 p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <h3 class="font-semibold text-sm">Log Tiket &amp; Bug</h3>
+              <span id="logCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">0</span>
+            </div>
+            <button id="clearLogsBtn" type="button" class="text-xs font-medium text-rose-500 hover:text-rose-400 transition">Hapus Semua</button>
+          </div>
+          <div id="simLogsList" class="space-y-2.5 overflow-y-auto max-h-[340px] pr-1 flex-1">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ARSITEKTUR & PANDUAN DEPLOY (GITHUB PAGES + APPS SCRIPT) -->
+    <section id="deploy" class="scroll-mt-24 space-y-5">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-indigoGlow dark:text-cyanGlow">GitHub Pages + Apps Script</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Arsitektur &amp; Panduan Deploy</h2>
+      </div>
+
+      <div class="bento-card overflow-hidden">
+        <!-- Tab Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-tab="configjs" class="deploy-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-indigoGlow text-white">config.js (FE)</button>
+            <button data-tab="steps" class="deploy-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10 transition">Langkah Deploy</button>
+            <button data-tab="sheet" class="deploy-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10 transition">Struktur Google Sheet</button>
+          </div>
+          <button id="copyDeploySnippetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-white/10 hover:border-cyanGlow/60 transition">
+            <svg class="w-3.5 h-3.5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Copy config.js
+          </button>
+        </div>
+
+        <!-- Tab Content: config.js -->
+        <div id="tab-configjs" class="deploy-panel p-4 sm:p-6 space-y-3">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Frontend (<code class="font-mono text-xs text-cyanGlow">index.html</code> + <code class="font-mono text-xs text-cyanGlow">config.js</code>) di-hosting di <strong>GitHub Pages</strong>, sedangkan backend API (<code class="font-mono text-xs text-cyanGlow">Code.gs</code>) berjalan di <strong>Google Apps Script Web App</strong> memakai permintaan <code class="font-mono text-xs text-cyanGlow">POST text/plain;charset=utf-8</code> agar bebas CORS preflight.
+          </p>
+          <pre class="p-4 rounded-xl bg-[#0B1020] text-slate-200 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed border border-white/10"><code id="configJsSnippet">window.PORTFOLIO_CONFIG = {
+  // Gunakan project Apps Script BARU khusus portofolio (terpisah dari QA Command Center)
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycb.../exec',
+  ENABLE_REMOTE_DATA: true,
+  ENABLE_REMOTE_SLA_LOG: false
+};</code></pre>
+        </div>
+
+        <!-- Tab Content: Steps -->
+        <div id="tab-steps" class="deploy-panel hidden p-6">
+          <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+            <li>Buka Google Spreadsheet <strong>Portofolio QA - Database</strong> (ID sudah diatur di <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">Code.gs</code>), lalu buka <em>Extensions &rarr; Apps Script</em>.</li>
+            <li>Tempel kode dari file <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">Code.gs</code>, lalu jalankan <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">setupPortfolioSheets()</code> sekali untuk membuat tab otomatis.</li>
+            <li><em>(Opsional)</em> Isi <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">NOTIFY_EMAIL</code> di <em>Project Settings &rarr; Script Properties</em> dan jalankan <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">izinkanEmail()</code>.</li>
+            <li>Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>), salin URL <code class="font-mono text-xs">/exec</code>.</li>
+            <li>Tempel URL tersebut ke <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded">config.js</code>, lalu upload <code class="font-mono text-xs">index.html</code> &amp; <code class="font-mono text-xs">config.js</code> ke repository GitHub Pages.</li>
+          </ol>
+        </div>
+
+        <!-- Tab Content: Sheet Structure -->
+        <div id="tab-sheet" class="deploy-panel hidden p-6 overflow-x-auto">
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Tab yang otomatis dibuat oleh <code class="font-mono text-xs text-cyanGlow">setupPortfolioSheets()</code> di Google Sheets:</p>
+          <table class="w-full text-left text-xs border border-slate-200 dark:border-white/10 rounded-lg overflow-hidden">
+            <thead class="bg-slate-100 dark:bg-white/5 font-mono uppercase">
+              <tr>
+                <th class="px-3 py-2">Nama Tab</th>
+                <th class="px-3 py-2">Fungsi</th>
+                <th class="px-3 py-2">Kolom</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-white/10 font-mono">
+              <tr>
+                <td class="px-3 py-2 text-cyanGlow">Portfolio_Profile</td>
+                <td class="px-3 py-2 font-sans">Override profil di Hero secara dinamis</td>
+                <td class="px-3 py-2">key, value, note</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-cyanGlow">Portfolio_Projects</td>
+                <td class="px-3 py-2 font-sans">Daftar proyek/studi kasus (opsional)</td>
+                <td class="px-3 py-2">id, title, category, period, summary, tags, problem, solution, impact, snippetTitle, snippet, demoUrl</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-cyanGlow">Portfolio_Experience</td>
+                <td class="px-3 py-2 font-sans">Timeline pengalaman kerja (opsional)</td>
+                <td class="px-3 py-2">period, role, company, location, points</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-cyanGlow">Pesan_Masuk</td>
+                <td class="px-3 py-2 font-sans">Menyimpan pesan dari form Kontak</td>
+                <td class="px-3 py-2">timestamp, name, email, subject, message, source</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 text-cyanGlow">SLA_Logs</td>
+                <td class="px-3 py-2 font-sans">Sinkronisasi opsional Simulator SLA</td>
+                <td class="px-3 py-2">id, timestamp, title, category, code, label, sla</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KONTAK & FORM PESAN (TERHUBUNG KE APPS SCRIPT) -->
+    <section id="kontak" class="scroll-mt-24">
+      <div class="bento-card p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute inset-x-0 -top-24 h-48 bg-gradient-to-b from-indigoGlow/15 to-transparent pointer-events-none"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+          <!-- Info Kontak -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-indigoGlow/10 text-indigoGlow dark:text-cyanGlow border border-indigoGlow/20">
+              Mari Berkolaborasi
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Terbuka untuk peluang QA Manual &amp; IT Support</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Silakan hubungi saya untuk diskusi peluang Full-Time, proyek pengujian manual (WMS/TMS/Mobile/API), troubleshooting IT Support, maupun otomasi internal Google Apps Script.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button id="contactCopyEmailBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigoGlow hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-md shadow-indigo-500/20">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span id="contactEmailText">syahrien32@gmail.com</span>
+              </button>
+              <a href="https://www.linkedin.com/in/syahrien" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-indigoGlow/50 text-sm font-medium transition">LinkedIn</a>
+              <a href="https://wa.me/6281223229092" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-emeraldStatus/60 hover:text-emeraldStatus text-sm font-medium transition">WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Form Kirim Pesan -> Apps Script -->
+          <form id="contactForm" class="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 space-y-3.5 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold text-sm">Kirim Pesan Langsung</h3>
+              <span id="contactApiHint" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">via Apps Script / Mailto</span>
+            </div>
+            <!-- Honeypot anti-spam -->
+            <input id="contactWebsite" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="contactName" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Nama</label>
+                <input id="contactName" type="text" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+              </div>
+              <div>
+                <label for="contactEmailInput" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Email</label>
+                <input id="contactEmailInput" type="email" required placeholder="nama@perusahaan.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+              </div>
+            </div>
+            <div>
+              <label for="contactSubject" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Subjek</label>
+              <input id="contactSubject" type="text" placeholder="Contoh: Diskusi Lowongan QA Manual / Kolaborasi Proyek" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+            </div>
+            <div>
+              <label for="contactMessage" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Pesan</label>
+              <textarea id="contactMessage" rows="3" required minlength="10" placeholder="Tulis pesan singkat Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="contactStatusMsg" class="text-xs text-slate-500 dark:text-slate-400" role="status"></p>
+              <button id="contactSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigoGlow hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm shadow-indigo-500/20">
+                Kirim Pesan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="footerYear">2026</span> <span id="footerName">Mochamad Alfi Syahrin</span>. FE: GitHub Pages &bull; BE: Google Apps Script.</p>
+      <button id="footerEditBtn" type="button" class="hover:text-indigoGlow dark:hover:text-cyanGlow underline underline-offset-4 transition">
+        Edit Data Cepat (Local)
+      </button>
+    </footer>
+  </main>
+
+  <!-- MODAL DETAIL PROYEK -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="animate-pop w-full max-w-2xl max-h-[90vh] overflow-y-auto bento-card p-6 sm:p-7 space-y-5 relative shadow-2xl">
+      <button id="closeProjectModal" type="button" aria-label="Tutup" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <div>
+        <span id="modalCategory" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigoGlow/15 text-indigoGlow dark:text-cyanGlow mb-2"></span>
+        <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold pr-8"></h3>
+        <div class="mt-2 flex flex-wrap items-center gap-3">
+          <p id="modalPeriod" class="text-xs font-mono text-slate-500 dark:text-slate-400"></p>
+          <a id="modalDemoLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigoGlow hover:bg-indigo-500 text-white transition">
+            <span>Buka Live Demo</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10">
+          <h4 class="text-xs font-mono uppercase text-rose-500 mb-1">Konteks &amp; Masalah</h4>
+          <p id="modalProblem" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10">
+          <h4 class="text-xs font-mono uppercase text-indigoGlow dark:text-cyanGlow mb-1">Solusi &amp; Alur Kerja</h4>
+          <p id="modalSolution" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-emeraldStatus/10 border border-emeraldStatus/25">
+          <h4 class="text-xs font-mono uppercase text-emeraldStatus mb-1">Hasil &amp; Kontribusi</h4>
+          <p id="modalImpact" class="text-slate-800 dark:text-emerald-100 font-medium leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h4 id="modalSnippetTitle" class="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">Cuplikan Teknis</h4>
+            <button id="copyModalSnippetBtn" type="button" class="text-xs font-mono text-indigoGlow dark:text-cyanGlow hover:underline">Copy</button>
+          </div>
+          <pre class="p-4 rounded-xl bg-[#0B1020] text-slate-200 text-xs font-mono overflow-x-auto leading-relaxed border border-white/10"><code id="modalSnippet"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT DATA CEPAT (Local CMS) -->
+  <div id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="animate-pop w-full max-w-md bento-card p-6 space-y-4 relative shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="editModalTitle" class="text-lg font-bold">Mode Edit Data Cepat</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Perubahan lokal disimpan di <code class="font-mono">localStorage</code> browser ini.</p>
+        </div>
+        <button id="closeEditModal" type="button" aria-label="Tutup" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="editProfileForm" class="space-y-3 text-sm">
+        <div>
+          <label for="editName" class="block text-xs font-semibold mb-1">Nama Lengkap</label>
+          <input id="editName" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+        </div>
+        <div>
+          <label for="editRole" class="block text-xs font-semibold mb-1">Role / Jabatan</label>
+          <input id="editRole" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+        </div>
+        <div>
+          <label for="editEmail" class="block text-xs font-semibold mb-1">Email Kontak</label>
+          <input id="editEmail" type="email" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow" />
+        </div>
+        <div>
+          <label for="editBio" class="block text-xs font-semibold mb-1">Bio Ringkas</label>
+          <textarea id="editBio" rows="4" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-white/10 focus:outline-none focus:border-indigoGlow"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 gap-2">
+          <button id="resetDataBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-500 border border-rose-500/30 hover:bg-rose-500/10 transition">
+            Reset Default
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigoGlow hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl border border-white/10">
+    <span class="w-2 h-2 rounded-full bg-emeraldStatus"></span>
+    <span id="toastMsg">Berhasil!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================
+     * 1. SUMBER DATA UTAMA — MOCHAMAD ALFI SYAHRIN
+     * (Diambil langsung dari CV & proyek yang dibagikan)
+     * =========================================================
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: 'Mochamad Alfi Syahrin',
+        initials: 'MAS',
+        role: 'QA Manual Tester & IT Support',
+        location: 'Bogor, Jawa Barat',
+        phone: '+62 812-2322-9092',
+        status: 'Open for QA Manual & IT Support Opportunities',
+        email: 'syahrien32@gmail.com',
+        linkedin: 'https://www.linkedin.com/in/syahrien',
+        whatsapp: 'https://wa.me/6281223229092',
+        bio: 'QA Manual Tester dengan pengalaman hampir 2 tahun menguji Warehouse Management System (WMS), Transportation Management System (TMS), dan aplikasi mobile. Terbiasa merancang test case, menjalankan functional & regression testing, menguji API dengan Postman, serta melaporkan bug dalam lingkungan kerja Agile dan Scrum. Didukung latar belakang hampir 5 tahun di IT Support, dokumentasi teknis, pelatihan karyawan baru, dan pengembangan tools internal berbasis Google Apps Script.'
+      },
+      kpis: [
+        { label: 'Pengalaman QA Manual', value: '~2 Thn', accent: 'text-indigoGlow dark:text-cyanGlow' },
+        { label: 'Pengalaman IT Support', value: '~5 Thn', accent: 'text-emeraldStatus' },
+        { label: 'Produk Diuji (WMS/TMS/Mob)', value: '3 App', accent: 'text-rose-500' },
+        { label: 'Sertifikasi & Pelatihan', value: '5', accent: 'text-indigoGlow dark:text-indigo-400' }
+      ],
+      techStack: [
+        'Manual Testing',
+        'Postman',
+        'Google Sheets',
+        'Apps Script',
+        'Lark',
+        'Agile / Scrum',
+        'Claude AI',
+        'Codex AI',
+        'Antigravity AI',
+        'Mikrotik',
+        'Cisco Dasar',
+        'Linux Dasar',
+        'Microsoft Office',
+        'Canva'
+      ],
+      services: [
+        {
+          title: 'QA Manual & Pengujian API',
+          desc: 'Merancang test case terstruktur di Google Sheets, menjalankan functional, integration, smoke, regression testing, dan retesting lintas platform (WMS, TMS, Mobile) serta validasi API manual dengan Postman.',
+          tags: ['Black-Box Testing', 'Regression & Smoke', 'Postman API Docs']
+        },
+        {
+          title: 'IT Support, Jaringan & Training',
+          desc: 'Menangani tiket dukungan pengguna sesuai SLA, troubleshooting hardware/software/printer/scanner/CCTV, instalasi OS, manajemen aset TI, jaringan dasar, serta menyusun user guide dan melatih karyawan baru.',
+          tags: ['SLA & Ticketing', 'Mikrotik / Cisco / Linux', 'User Guide & Training']
+        },
+        {
+          title: 'Internal Tooling & Apps Script',
+          desc: 'Mengembangkan aplikasi kerja internal dengan frontend di GitHub Pages dan backend Google Apps Script terhubung ke Google Sheets, lengkap dengan login OTP Gmail, kontrol akses peran, serta dukungan AI drafting.',
+          tags: ['GitHub Pages FE', 'Apps Script BE', 'Sheets Automation']
+        }
+      ],
+      projects: [
+        {
+          id: 'qa-command-center',
+          title: 'QA Command Center (GitHub Pages + Apps Script)',
+          category: 'Apps Script',
+          period: '2026',
+          demoUrl: 'qa-command-center-demo.html',
+          summary: 'Workspace terpadu untuk QA Summary (15 kolom), Bug Report (17 kolom), dan Test Case (17 kolom) dengan FE di GitHub Pages dan BE Google Apps Script.',
+          tags: ['Apps Script', 'GitHub Pages', 'Google Sheets'],
+          problem: 'Pencatatan QA Summary, pelaporan bug, dan eksekusi test case tersebar di tab Google Sheets terpisah sehingga rawan salah input, menimpa rumus, dan sulit direkap cepat.',
+          solution: 'Membangun web app 3 modul dengan tema Midnight Observatory & Ivory, login OTP Gmail dengan pemisahan peran (Admin & Review read-only), RPC POST bebas CORS preflight ke Code.gs, proteksi rumus/ARRAYFORMULA & backup otomatis sebelum hapus massal, serta asisten AI lokal/Gemini.',
+          impact: 'Menyatukan alur pelaporan harian QA dalam satu antarmuka responsif tanpa biaya hosting tambahan, tetap sinkron langsung dengan Google Sheets sebagai database.',
+          snippetTitle: 'Pola Jembatan RPC GitHub Pages -> Apps Script',
+          snippet: `// FE (GitHub Pages) mengirim text/plain agar bebas CORS preflight
+function callApi(fn, args, token) {
+  return fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ rpc: fn, args: args, token: token })
+  })
+  .then(r => r.json())
+  .then(j => {
+    if (!j.ok) throw new Error(j.error);
+    return j.data;
+  });
+}`
+        },
+        {
+          id: 'qa-wms-tms-mobile',
+          title: 'Pengujian Manual WMS, TMS (Frex) & Mobile App',
+          category: 'QA Manual',
+          period: 'Jan 2025 – Sekarang',
+          summary: 'Functional, integration, smoke, regression testing, dan bug reporting end-to-end untuk alur Inbound, Outbound, Fulfilment, serta Pengiriman.',
+          tags: ['WMS / TMS', 'Regression', 'Agile / Scrum'],
+          problem: 'Perubahan fitur pada web Admincp, Tenant, TMS (Frex), dan aplikasi mobile saling terhubung sehingga regresi di satu modul dapat mengganggu alur gudang dan pengiriman.',
+          solution: 'Merancang dan mengeksekusi test case manual di Google Sheets, melaporkan bug terstruktur melalui Lark dan WhatsApp (steps, expected, actual, screenshot), melakukan retesting setelah fix, dan berkolaborasi aktif dalam Sprint Planning, Daily Standup, serta Sprint Review.',
+          impact: 'Membantu tim Product dan Developer memvalidasi bug lebih cepat serta memastikan fitur yang sudah berjalan tidak terdampak saat pembaruan sistem.',
+          snippetTitle: 'Contoh Struktur Test Case & Bug Report',
+          snippet: `TC / BUG   : Alur Inbound / Outbound / Fulfilment / Pengiriman
+Platform   : WMS - Admincp | WMS - Tenant | TMS (Frex) | Mobile
+Kolom Inti : Preconditions, Test Steps, Test Data,
+             Expected Result, Actual Result, Severity, Priority,
+             Environment (Staging / Prod Sharing / Production)
+Pelaporan  : Lark & WhatsApp lengkap dengan screenshot bukti`
+        },
+        {
+          id: 'api-testing-wms',
+          title: 'Manual API Testing & Dokumentasi API WMS',
+          category: 'QA Manual',
+          period: '2025 – Sekarang',
+          summary: 'Pengujian endpoint API secara manual menggunakan Postman dan penyusunan dokumentasi API internal untuk Admincp, Tenant, dan aplikasi mobile.',
+          tags: ['Postman', 'API Testing', 'Dokumentasi'],
+          problem: 'Tim internal membutuhkan referensi endpoint yang rapi serta validasi respons backend sebelum dan sesudah integrasi antarmuka.',
+          solution: 'Menguji request/response API secara manual di Postman (memvalidasi struktur JSON response, HTTP status code, dan skenario error handling) lalu menyusun dokumentasi API WMS untuk pemakaian tim internal.',
+          impact: 'Mempercepat proses verifikasi kendala integrasi antara frontend/mobile dan backend serta mempermudah onboarding anggota tim.',
+          snippetTitle: 'Checklist Validasi API Manual (Postman)',
+          snippet: `1. Status Code   : Pastikan 200/201 untuk sukses, 400/401/403/404 sesuai kasus
+2. Response Body : Verifikasi field wajib, tipe data, dan konsistensi nilai
+3. Error Handling: Uji payload kosong, field tidak valid, atau token kedaluwarsa
+4. Dokumentasi   : Catat URL endpoint, method, header, contoh request & response`
+        },
+        {
+          id: 'it-support-fresh-factory',
+          title: 'Helpdesk SLA, Panduan WMS & Pelatihan Karyawan',
+          category: 'IT Support',
+          period: 'Apr 2023 – Des 2024',
+          summary: 'Dukungan operasional harian sesuai SLA, penyusunan panduan penggunaan WMS Fresh Factory, onboarding perangkat, dan pelatihan rutin karyawan baru.',
+          tags: ['SLA Helpdesk', 'User Guide', 'Training'],
+          problem: 'Karyawan baru dan tim gudang membutuhkan pemahaman cepat atas alur WMS Fresh Factory serta penanganan kendala sistem agar operasional tidak terhambat.',
+          solution: 'Menyusun panduan penggunaan (user guide) WMS Fresh Factory, menyelenggarakan pelatihan rutin setiap Senin dan Jumat, menangani tiket keluhan sesuai SLA, menyiapkan laptop/OS/printer karyawan baru, serta berkoordinasi dengan tim Developer untuk isu operasional.',
+          impact: 'Memastikan kelancaran operasional harian pada alur Pengiriman, Inbound, Outbound, dan Fulfilment serta mempercepat adaptasi pengguna baru.',
+          snippetTitle: 'Alur Dukungan & Onboarding Rutin',
+          snippet: `Senin & Jumat : Pelatihan rutin WMS Fresh Factory bagi karyawan baru
+Provisioning  : Instalasi ulang Windows, aplikasi kerja, setup printer,
+                dan verifikasi akun pengguna
+Eskalasi SLA  : Triase kendala -> Reproduksi -> Koordinasi Developer/IT
+                hingga status selesai & terverifikasi user`
+        },
+        {
+          id: 'infra-asset-bbs-telkom',
+          title: 'Pemeliharaan Perangkat, Jaringan & Aset TI',
+          category: 'IT Support',
+          period: '2017 – 2023',
+          summary: 'Pengelolaan perangkat kerja, jaringan, printer, scanner, CCTV, inventaris aset TI, dan tiket gangguan di PT Berkah Beton Sadaya Tbk & Telkom.',
+          tags: ['Hardware & CCTV', 'Ticketing', 'Asset Mgmt'],
+          problem: 'Perangkat PC, laptop, printer, scanner, dan CCTV perlu dipastikan selalu siap pakai dan terdata akurat untuk mendukung operasional perusahaan.',
+          solution: 'Melakukan instalasi/update OS & aplikasi standar, memperbaiki hardware rusak agar dapat digunakan kembali, memeriksa konektivitas jaringan berdasarkan tiket, mencatat keluar-masuk inventaris aset TI, serta menyiapkan dokumentasi proyek divisi IT dan data legal.',
+          impact: 'Menjaga ketersediaan perangkat kerja operasional sekaligus mempertahankan akurasi pencatatan aset perangkat keras dan lunak.',
+          snippetTitle: 'Cakupan Pemeliharaan TI',
+          snippet: `Perangkat  : PC, Laptop, Printer, Scanner, CCTV
+Sistem     : Instalasi & pembaruan OS serta software standar
+Jaringan   : Cek konektivitas LAN/Wi-Fi, Mikrotik & Cisco dasar
+Inventaris : Pencatatan aset keluar/masuk & perbaikan hardware`
+        },
+        {
+          id: 'ipo-data-support',
+          title: 'Data Support Go Public (IPO) & Dokumentasi RUPS',
+          category: 'IT Support',
+          period: '2020 – 2022',
+          summary: 'Dukungan kesiapan Google Workspace, website sesuai standar OJK, video company profile, dan dokumentasi RUPS untuk proyek korporasi.',
+          tags: ['Google Workspace', 'Data Support', 'Dokumentasi'],
+          problem: 'Tahapan persiapan Go Public (IPPE & BEBS) dan pelaksanaan RUPS memerlukan koordinasi dokumen, platform kerja kolaboratif, serta media publikasi sesuai standar.',
+          solution: 'Menyiapkan lingkungan Google Workspace, mengoordinasikan pembuatan website sesuai standar OJK dan video company profile, melengkapi kebutuhan data tim pelaksana Go Public, serta mendokumentasikan foto/video dan perlengkapan acara RUPS.',
+          impact: 'Mendukung kelancaran kebutuhan data dan dokumentasi teknis selama proyek Go Public IPPE (Jul–Des 2021), BEBS (Mei 2020–Mar 2021), serta RUPS 2022.',
+          snippetTitle: 'Ringkasan Kegiatan Proyek',
+          snippet: `BEBS (Mei 2020 - Mar 2021) : Data Support Tim Pelaksana Go Public
+IPPE (Jul 2021 - Des 2021) : Data Support, Google Workspace, koordinasi web OJK
+RUPS (Mei & Nov 2022)      : Dokumentasi foto/video & persiapan perlengkapan`
+        }
+      ],
+      experience: [
+        {
+          period: 'Jan 2025 – Sekarang',
+          role: 'QA Manual Tester',
+          company: 'PT Gudang Segar Indonesia (Fresh Factory)',
+          location: 'Jakarta Selatan',
+          note: 'Penyedia solusi end-to-end WMS untuk bisnis frozen dan cold chain dengan gudang cabang di berbagai kota.',
+          points: [
+            'Merancang dan menjalankan test case manual untuk modul WMS (web Admincp, Tenant), TMS (Frex), dan aplikasi mobile Fresh Factory pada alur Pengiriman, Inbound, Outbound, dan Fulfilment dengan pencatatan di Google Sheets.',
+            'Melaksanakan functional, integration, smoke, dan regression testing untuk memastikan setiap fitur sesuai kebutuhan dan berjalan baik saat terintegrasi.',
+            'Mengidentifikasi dan melaporkan bug melalui Lark dan grup WhatsApp lengkap dengan langkah reproduksi, expected result, actual result, dan screenshot.',
+            'Melakukan retesting setelah bug diperbaiki dan memeriksa ulang fitur terkait agar fitur yang sudah ada tidak terdampak.',
+            'Menguji API secara manual melalui Postman dengan memvalidasi response, status code, dan error handling.',
+            'Berkolaborasi dengan tim Product dan Developer dalam Sprint Planning, Daily Standup, dan Sprint Review.',
+            'Mendokumentasikan API WMS (Admincp, Tenant, dan aplikasi mobile) untuk digunakan tim internal.'
+          ]
+        },
+        {
+          period: 'Apr 2023 – Des 2024',
+          role: 'IT Support',
+          company: 'PT Gudang Segar Indonesia (Fresh Factory)',
+          location: 'Jakarta Selatan',
+          points: [
+            'Membantu tim QA dalam pengujian WMS (Admincp, Tenant, dan aplikasi mobile).',
+            'Menyusun panduan penggunaan WMS Fresh Factory dan melatih karyawan baru secara rutin setiap Senin dan Jumat.',
+            'Menangani permintaan dan keluhan pengguna sesuai Service Level Agreement (SLA) yang ditetapkan.',
+            'Berkoordinasi dengan tim IT Support dan Developer untuk menyelesaikan kendala sistem pada alur Pengiriman, Inbound, Outbound, dan Fulfilment.',
+            'Memastikan aplikasi operasional berjalan lancar bagi pengguna dan memverifikasi akun pengguna.',
+            'Menyiapkan laptop karyawan baru, instalasi ulang Windows & aplikasi kerja, serta instalasi printer sesuai kebutuhan.'
+          ]
+        },
+        {
+          period: 'Apr 2020 – Apr 2023',
+          role: 'Staf IT',
+          company: 'PT Berkah Beton Sadaya Tbk',
+          location: 'Subang',
+          note: 'Perusahaan industri beton Readymix dan Precast untuk pendukung infrastruktur.',
+          points: [
+            'Menginstal perangkat lunak standar perusahaan serta memperbarui sistem operasi dan aplikasi secara berkala.',
+            'Memeriksa dan memastikan seluruh PC/laptop terhubung ke jaringan, serta printer, scanner, dan CCTV beroperasi dengan baik.',
+            'Memperbaiki perangkat keras yang rusak agar dapat digunakan kembali serta memperbarui inventaris aset perangkat keras dan lunak.',
+            'Mengelola dokumen proyek divisi IT dan mendokumentasikan data legal perusahaan.',
+            'Membuat dan memperbarui berita pada website dan media sosial perusahaan sesuai kebutuhan.'
+          ]
+        },
+        {
+          period: 'Jan 2019 – Apr 2020',
+          role: 'Administrator',
+          company: 'PT Berkah Beton Sadaya Tbk',
+          location: 'Subang',
+          points: [
+            'Melaksanakan administrasi kepersonaliaan dan memproses penggajian karyawan secara berkala.',
+            'Menyusun anggaran mingguan/bulanan serta mencatat ledger utang dan piutang perusahaan.',
+            'Mengelola persediaan alat tulis kantor dan perlengkapan lapangan.'
+          ]
+        },
+        {
+          period: 'Des 2017 – Feb 2018',
+          role: 'IT Support (Magang)',
+          company: 'PT Telekomunikasi Indonesia (Persero) Tbk',
+          location: 'Bandung',
+          points: [
+            'Memperbaiki dan memeriksa jaringan komputer serta perangkat bermasalah berdasarkan permintaan di sistem tiket (ticketing).',
+            'Mencatat keluar-masuk perangkat baru dan lama (laptop, PC, printer, scanner) untuk akurasi data inventaris.',
+            'Memastikan aplikasi pengguna berjalan baik serta printer dan scanner terhubung siap digunakan.'
+          ]
+        }
+      ],
+      education: {
+        school: 'Universitas Darussalam Gontor',
+        degree: 'S1 Teknik Informatika — Fakultas Sains & Teknologi',
+        period: 'Jun 2014 – Okt 2018',
+        location: 'Ponorogo',
+        gpa: 'IPK 3,28 / 4,00',
+        softSkills: ['Komunikasi', 'Kolaborasi lintas tim', 'Pemecahan masalah']
+      },
+      certifications: [
+        'Introduction to Software Quality Assurance — Inixindo (Webinar)',
+        'Optimasi Bandwidth dan Manajemen Traffic dengan Mikrotik — Online',
+        'Cisco Dasar — IDN-ID',
+        'Jaringan Komputer Dasar — IDN-ID',
+        'Linux Dasar — ID-Networkers'
+      ],
+      organizations: [
+        {
+          title: 'Tim Pelaksana Go Public IPPE & BEBS',
+          period: '2020 – 2021',
+          desc: 'Data Support: menyiapkan Google Workspace, mengoordinasikan pembuatan website sesuai standar OJK, video company profile, dan kelengkapan data.'
+        },
+        {
+          title: 'Tim Pelaksana RUPS',
+          period: 'Mei & Nov 2022',
+          desc: 'PT Berkah Beton Sadaya Tbk & PT Indo Pureco Pratama Tbk: dokumentasi foto/video acara dan persiapan perlengkapan.'
+        },
+        {
+          title: 'Koordinator Tim Fotografer',
+          period: 'Des 2015 – Des 2018',
+          desc: 'Tim Arsip dan Dokumentasi Universitas Darussalam Gontor: mengoordinasikan dokumentasi dan peralatan acara kampus.'
+        }
+      ]
+    };
+
+    const APP_CFG = Object.assign({
+      APPS_SCRIPT_URL: '',
+      ENABLE_REMOTE_DATA: true,
+      ENABLE_REMOTE_SLA_LOG: false
+    }, window.PORTFOLIO_CONFIG || {});
+
+    const STORAGE_PROFILE_KEY = 'mas_portfolio_profile_v1';
+    const STORAGE_LOGS_KEY = 'mas_portfolio_sla_logs_v1';
+
+    let activeProfile = { ...PORTFOLIO_DATA.profile };
+    let activeProjects = [...PORTFOLIO_DATA.projects];
+    let activeExperience = [...PORTFOLIO_DATA.experience];
+    let activeFilter = 'Semua';
+
+    // Escape HTML untuk keamanan (mencegah XSS dari data dinamis / Sheet)
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'M').trim().split(/\s+/).filter(Boolean);
+      return parts.slice(0, 3).map(p => p[0].toUpperCase()).join('') || 'MAS';
+    }
+
+    function setDataSourceBadge(mode, label) {
+      const dot = document.getElementById('dataSourceDot');
+      const text = document.getElementById('dataSourceText');
+      if (!dot || !text) return;
+      dot.className = mode === 'remote'
+        ? 'w-1.5 h-1.5 rounded-full bg-emeraldStatus'
+        : mode === 'error'
+          ? 'w-1.5 h-1.5 rounded-full bg-amber-400'
+          : 'w-1.5 h-1.5 rounded-full bg-slate-400';
+      text.textContent = label;
+    }
+
+    // Client RPC POST CORS-safe ke Google Apps Script (sama seperti pola QA Command Center)
+    function callAppsScript(rpc, args) {
+      const url = String(APP_CFG.APPS_SCRIPT_URL || '').trim();
+      if (!url) return Promise.reject(new Error('APPS_SCRIPT_URL belum diisi di config.js'));
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ rpc, args: Array.isArray(args) ? args : [] })
+      })
+        .then(r => r.json())
+        .then(j => {
+          if (!j || !j.ok) throw new Error((j && j.error) || 'Respons backend tidak valid');
+          return j.data;
+        });
+    }
+
+    // Load localStorage profile override
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PROFILE_KEY));
+      if (saved && saved.name) activeProfile = { ...activeProfile, ...saved };
+    } catch (_) {}
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Copy Clipboard (aman untuk browser modern & iframe)
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg || 'Berhasil disalin!'))
+          .catch(() => fallbackCopy(text, successMsg));
+        return;
+      }
+      fallbackCopy(text, successMsg);
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Render Profil
+    function renderProfile() {
+      document.getElementById('navAvatar').textContent = activeProfile.initials || getInitials(activeProfile.name);
+      document.getElementById('navBrandName').textContent = activeProfile.name;
+      document.getElementById('heroName').textContent = activeProfile.name;
+      document.getElementById('heroRole').textContent = activeProfile.role;
+      document.getElementById('heroMeta').textContent = `${activeProfile.location} • ${activeProfile.phone}`;
+      document.getElementById('heroStatus').textContent = activeProfile.status;
+      document.getElementById('heroBio').textContent = activeProfile.bio;
+      document.getElementById('contactEmailText').textContent = activeProfile.email;
+      document.getElementById('footerName').textContent = activeProfile.name;
+      document.getElementById('heroWaBtn').href = activeProfile.whatsapp || 'https://wa.me/6281223229092';
+      document.title = `${activeProfile.name} — ${activeProfile.role}`;
+    }
+
+    // Render KPI Grid
+    function renderKPIs() {
+      document.getElementById('kpiGrid').innerHTML = PORTFOLIO_DATA.kpis.map(k => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200/80 dark:border-white/5 flex flex-col justify-center">
+          <div class="text-xl sm:text-2xl font-extrabold font-mono ${escapeHtml(k.accent)}">${escapeHtml(k.value)}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${escapeHtml(k.label)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Render Tech Stack
+    function renderTechStack() {
+      document.getElementById('techStackContainer').innerHTML = PORTFOLIO_DATA.techStack.map(t => `
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300">
+          ${escapeHtml(t)}
+        </span>
+      `).join('');
+    }
+
+    // Render Services
+    function renderServices() {
+      const icons = [
+        `<svg class="w-5 h-5 text-indigoGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        `<svg class="w-5 h-5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+        `<svg class="w-5 h-5 text-emeraldStatus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`
+      ];
+      document.getElementById('servicesGrid').innerHTML = PORTFOLIO_DATA.services.map((s, i) => `
+        <div class="bento-card p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/10 flex items-center justify-center">
+              ${icons[i] || icons[0]}
+            </div>
+            <h3 class="font-bold text-base">${escapeHtml(s.title)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(s.desc)}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            ${s.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function safeUrl(url) {
+      const s = String(url || '').trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^(\.\/)?[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.html(?:\?[a-zA-Z0-9_=&-]+)?(?:#[a-zA-Z0-9_-]+)?$/i.test(s)) return s;
+      return '';
+    }
+
+    // Render Projects
+    function renderProjects(filter = 'Semua') {
+      activeFilter = filter;
+      const list = filter === 'Semua'
+        ? activeProjects
+        : activeProjects.filter(p => p.category === filter);
+
+      document.getElementById('projectsGrid').innerHTML = list.map(p => {
+        const liveUrl = safeUrl(p.demoUrl);
+        return `
+        <article data-id="${escapeHtml(p.id)}" class="project-card bento-card p-6 flex flex-col justify-between gap-4 cursor-pointer group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigoGlow/10 text-indigoGlow dark:text-cyanGlow border border-indigoGlow/20">${escapeHtml(p.category)}</span>
+              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(p.period)}</span>
+            </div>
+            <h3 class="font-bold text-base group-hover:text-indigoGlow dark:group-hover:text-cyanGlow transition">${escapeHtml(p.title)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(p.summary)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-white/5">
+            <div class="flex flex-wrap gap-1.5 min-w-0">
+              ${(p.tags || []).slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="demo-link text-xs font-semibold text-emeraldStatus hover:underline inline-flex items-center gap-0.5">Live ↗</a>` : ''}
+              <span class="text-xs font-semibold text-indigoGlow dark:text-cyanGlow inline-flex items-center gap-1">
+                Detail
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      document.querySelectorAll('.project-card .demo-link').forEach(a => {
+        a.addEventListener('click', e => e.stopPropagation());
+      });
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openProjectModal(card.dataset.id));
+      });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.className = 'filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigoGlow dark:hover:text-cyanGlow transition';
+        });
+        btn.className = 'filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-indigoGlow text-white';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Project Modal
+    const projectModal = document.getElementById('projectModal');
+    let currentSnippetText = '';
+    function openProjectModal(id) {
+      const p = activeProjects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalPeriod').textContent = p.period;
+      const demoLink = document.getElementById('modalDemoLink');
+      const liveUrl = safeUrl(p.demoUrl);
+      if (liveUrl) {
+        demoLink.href = liveUrl;
+        demoLink.classList.remove('hidden');
+      } else {
+        demoLink.href = '#';
+        demoLink.classList.add('hidden');
+      }
+      document.getElementById('modalProblem').textContent = p.problem;
+      document.getElementById('modalSolution').textContent = p.solution;
+      document.getElementById('modalImpact').textContent = p.impact;
+      document.getElementById('modalSnippetTitle').textContent = p.snippetTitle || 'Cuplikan Teknis';
+      document.getElementById('modalSnippet').textContent = p.snippet || '';
+      currentSnippetText = p.snippet || '';
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeProjectModal').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', e => { if (e.target === projectModal) closeProjectModal(); });
+    document.getElementById('copyModalSnippetBtn').addEventListener('click', () => {
+      copyText(currentSnippetText, 'Cuplikan teknis berhasil disalin!');
+    });
+
+    // Render Experience Timeline
+    function renderExperience() {
+      document.getElementById('experienceTimeline').innerHTML = activeExperience.map(exp => `
+        <div class="relative pl-9">
+          <span class="absolute left-0 top-1.5 w-[23px] h-[23px] rounded-full bg-white dark:bg-cardDark border-2 border-indigoGlow flex items-center justify-center">
+            <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+          </span>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-base">${escapeHtml(exp.role)}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">${escapeHtml(exp.period)}</span>
+          </div>
+          <p class="text-sm font-medium text-indigoGlow dark:text-cyanGlow mb-1">
+            ${escapeHtml(exp.company)}${exp.location ? ` <span class="text-slate-400 font-normal">• ${escapeHtml(exp.location)}</span>` : ''}
+          </p>
+          ${exp.note ? `<p class="text-xs italic text-slate-500 dark:text-slate-400 mb-2">${escapeHtml(exp.note)}</p>` : '<div class="mb-2"></div>'}
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside leading-relaxed">
+            ${(exp.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // Render Pendidikan, Sertifikasi & Organisasi
+    function renderBackground() {
+      const edu = PORTFOLIO_DATA.education;
+      document.getElementById('educationCard').innerHTML = `
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigoGlow dark:text-cyanGlow">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Pendidikan
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-base">${escapeHtml(edu.school)}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(edu.degree)}</p>
+          <p class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(edu.period)} &bull; ${escapeHtml(edu.location)}</p>
+          <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emeraldStatus/10 text-emeraldStatus border border-emeraldStatus/25">${escapeHtml(edu.gpa)}</span>
+        </div>
+        <div class="pt-3 border-t border-slate-100 dark:border-white/5 space-y-2">
+          <p class="text-[11px] font-mono uppercase text-slate-500 dark:text-slate-400">Soft Skills</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${edu.softSkills.map(s => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${escapeHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('certificationsCard').innerHTML = `
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigoGlow dark:text-cyanGlow">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Sertifikasi &amp; Pelatihan
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+          ${PORTFOLIO_DATA.certifications.map(c => `
+            <li class="flex items-start gap-2 leading-snug">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow mt-2 shrink-0"></span>
+              <span>${escapeHtml(c)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+
+      document.getElementById('organizationsCard').innerHTML = `
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigoGlow dark:text-cyanGlow">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Organisasi &amp; Kegiatan
+        </div>
+        <div class="space-y-3.5 text-sm">
+          ${PORTFOLIO_DATA.organizations.map(o => `
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm leading-snug">${escapeHtml(o.title)}</h3>
+                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(o.period)}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(o.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // SIMULATOR PRIORITAS BUG & SLA TIKET IT
+    // =========================================================
+    function badgeClassForCode(code) {
+      if (code === 'P1') return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+      if (code === 'P2') return 'bg-orange-500/15 text-orange-400 border-orange-500/30';
+      if (code === 'P3') return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+      return 'bg-emeraldStatus/15 text-emeraldStatus border-emeraldStatus/30';
+    }
+
+    function calculateSLA(severity, impact) {
+      const score = Number(severity) + Number(impact);
+      if (score >= 7) return { code: 'P1', label: 'Critical', sla: 'Respon 15 Mnt / 2 Jam', badge: badgeClassForCode('P1') };
+      if (score >= 5) return { code: 'P2', label: 'High', sla: 'Respon 1 Jam / 6 Jam', badge: badgeClassForCode('P2') };
+      if (score >= 3) return { code: 'P3', label: 'Medium', sla: 'Respon 4 Jam / 24 Jam', badge: badgeClassForCode('P3') };
+      return { code: 'P4', label: 'Low', sla: 'Respon 1 Hari / 3 Hari', badge: badgeClassForCode('P4') };
+    }
+
+    function updateSimPreview() {
+      const sev = document.getElementById('simSeverity').value;
+      const imp = document.getElementById('simImpact').value;
+      const res = calculateSLA(sev, imp);
+      const badge = document.getElementById('simResultBadge');
+      badge.textContent = res.code;
+      badge.className = `px-2.5 py-0.5 rounded-md text-xs font-bold font-mono border ${res.badge}`;
+      document.getElementById('simResultLabel').textContent = res.label;
+      document.getElementById('simResultSLA').textContent = res.sla;
+    }
+
+    let simLogs = [];
+    try {
+      simLogs = JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY)) || [
+        { id: 1, title: 'Contoh: Printer resi gudang utama offline', category: 'IT Ticket', code: 'P2', label: 'High', sla: 'Respon 1 Jam / 6 Jam', badge: badgeClassForCode('P2'), time: 'Contoh Log' }
+      ];
+    } catch (_) { simLogs = []; }
+
+    function saveLogs() {
+      try { localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(simLogs)); } catch (_) {}
+    }
+
+    function renderSimLogs() {
+      document.getElementById('logCountBadge').textContent = simLogs.length;
+      const container = document.getElementById('simLogsList');
+      if (!simLogs.length) {
+        container.innerHTML = `<div class="h-full min-h-[120px] flex items-center justify-center text-xs text-slate-500 border border-dashed border-slate-200 dark:border-white/10 rounded-xl">Belum ada log tersimpan. Tambahkan dari panel kiri.</div>`;
+        return;
+      }
+      container.innerHTML = simLogs.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200/80 dark:border-white/5 flex items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${escapeHtml(item.badge || badgeClassForCode(item.code))}">${escapeHtml(item.code)}</span>
+              <span class="text-[11px] font-mono text-indigoGlow dark:text-cyanGlow">${escapeHtml(item.category)}</span>
+              <span class="text-[11px] text-slate-400">&bull; ${escapeHtml(item.time)}</span>
+            </div>
+            <p class="text-sm font-medium truncate">${escapeHtml(item.title)}</p>
+            <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Target SLA: ${escapeHtml(item.sla)}</p>
+          </div>
+          <button data-del-log="${escapeHtml(item.id)}" type="button" aria-label="Hapus log" class="del-log-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.del-log-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = String(btn.dataset.delLog);
+          simLogs = simLogs.filter(x => String(x.id) !== targetId);
+          saveLogs();
+          renderSimLogs();
+        });
+      });
+    }
+
+    document.getElementById('simSeverity').addEventListener('change', updateSimPreview);
+    document.getElementById('simImpact').addEventListener('change', updateSimPreview);
+    document.getElementById('simAddLogBtn').addEventListener('click', () => {
+      const titleInput = document.getElementById('simTitle');
+      const title = titleInput.value.trim();
+      if (!title) {
+        showToast('Isi judul masalah / tiket terlebih dahulu.');
+        titleInput.focus();
+        return;
+      }
+      const res = calculateSLA(
+        document.getElementById('simSeverity').value,
+        document.getElementById('simImpact').value
+      );
+      const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      const entry = {
+        id: Date.now(),
+        title,
+        category: document.getElementById('simCategory').value,
+        code: res.code,
+        label: res.label,
+        sla: res.sla,
+        badge: res.badge,
+        time: now
+      };
+      simLogs.unshift(entry);
+      saveLogs();
+      renderSimLogs();
+      titleInput.value = '';
+
+      if (APP_CFG.APPS_SCRIPT_URL && APP_CFG.ENABLE_REMOTE_SLA_LOG) {
+        callAppsScript('saveSlaLog', [entry])
+          .then(() => showToast(`Log ${res.code} tersimpan ke localStorage & Google Sheets!`))
+          .catch(() => showToast(`Log ${res.code} tersimpan lokal (sync Sheet gagal).`));
+      } else {
+        showToast(`Log ${res.code} ditambahkan ke localStorage!`);
+      }
+    });
+    document.getElementById('clearLogsBtn').addEventListener('click', () => {
+      simLogs = [];
+      saveLogs();
+      renderSimLogs();
+      showToast('Semua log lokal telah dibersihkan.');
+    });
+
+    // Deploy Tabs
+    document.querySelectorAll('.deploy-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.deploy-tab').forEach(b => {
+          b.className = 'deploy-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10 transition';
+        });
+        btn.className = 'deploy-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-indigoGlow text-white';
+        document.querySelectorAll('.deploy-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('copyDeploySnippetBtn').addEventListener('click', () => {
+      copyText(document.getElementById('configJsSnippet').textContent, 'Contoh config.js berhasil disalin!');
+    });
+
+    // Contact Form -> Google Apps Script (fallback ke mailto jika URL kosong)
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatusMsg');
+    const contactBtn = document.getElementById('contactSubmitBtn');
+    const contactApiHint = document.getElementById('contactApiHint');
+
+    if (APP_CFG.APPS_SCRIPT_URL) {
+      contactApiHint.textContent = 'Terhubung ke Google Apps Script';
+    } else {
+      contactApiHint.textContent = 'Fallback email (isi config.js untuk Sheet)';
+    }
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('contactName').value.trim(),
+        email: document.getElementById('contactEmailInput').value.trim(),
+        subject: document.getElementById('contactSubject').value.trim() || 'Pesan dari Portofolio',
+        message: document.getElementById('contactMessage').value.trim(),
+        website: document.getElementById('contactWebsite').value.trim()
+      };
+
+      if (!APP_CFG.APPS_SCRIPT_URL) {
+        const mailto = `mailto:${encodeURIComponent(activeProfile.email)}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(`Dari: ${payload.name} (${payload.email})\n\n${payload.message}`)}`;
+        contactStatus.textContent = 'APPS_SCRIPT_URL belum diisi — membuka aplikasi email bawaan.';
+        window.location.href = mailto;
+        return;
+      }
+
+      contactBtn.disabled = true;
+      contactBtn.textContent = 'Mengirim...';
+      contactStatus.textContent = 'Mengirim pesan ke Google Apps Script...';
+
+      try {
+        const res = await callAppsScript('submitContactMessage', [payload]);
+        contactStatus.textContent = res.message || 'Pesan berhasil terkirim!';
+        contactForm.reset();
+        showToast('Pesan berhasil dikirim!');
+      } catch (err) {
+        contactStatus.textContent = err.message || 'Gagal mengirim pesan.';
+        showToast('Gagal mengirim pesan.');
+      } finally {
+        contactBtn.disabled = false;
+        contactBtn.textContent = 'Kirim Pesan';
+      }
+    });
+
+    // Copy Email Buttons
+    document.getElementById('heroCopyEmailBtn').addEventListener('click', () => copyText(activeProfile.email, `Email ${activeProfile.email} disalin!`));
+    document.getElementById('contactCopyEmailBtn').addEventListener('click', () => copyText(activeProfile.email, `Email ${activeProfile.email} disalin!`));
+
+    // Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Edit Data Cepat Modal
+    const editModal = document.getElementById('editModal');
+    function openEditModal() {
+      document.getElementById('editName').value = activeProfile.name;
+      document.getElementById('editRole').value = activeProfile.role;
+      document.getElementById('editEmail').value = activeProfile.email;
+      document.getElementById('editBio').value = activeProfile.bio;
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('openEditBtn').addEventListener('click', openEditModal);
+    document.getElementById('footerEditBtn').addEventListener('click', openEditModal);
+    document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', e => { if (e.target === editModal) closeEditModal(); });
+
+    document.getElementById('editProfileForm').addEventListener('submit', e => {
+      e.preventDefault();
+      activeProfile = {
+        ...activeProfile,
+        name: document.getElementById('editName').value.trim(),
+        initials: getInitials(document.getElementById('editName').value.trim()),
+        role: document.getElementById('editRole').value.trim(),
+        email: document.getElementById('editEmail').value.trim(),
+        bio: document.getElementById('editBio').value.trim(),
+      };
+      try { localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(activeProfile)); } catch (_) {}
+      renderProfile();
+      closeEditModal();
+      showToast('Data profil berhasil diperbarui (lokal)!');
+    });
+
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      activeProfile = { ...PORTFOLIO_DATA.profile };
+      try { localStorage.removeItem(STORAGE_PROFILE_KEY); } catch (_) {}
+      renderProfile();
+      closeEditModal();
+      showToast('Data dikembalikan ke default.');
+    });
+
+    // Escape key closes modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeEditModal();
+      }
+    });
+
+    // Sinkronisasi opsional data dinamis dari Google Apps Script (jika config.js sudah diisi)
+    async function hydrateFromBackend() {
+      if (!APP_CFG.APPS_SCRIPT_URL || !APP_CFG.ENABLE_REMOTE_DATA) {
+        setDataSourceBadge('local', 'Local CV Data');
+        return;
+      }
+      try {
+        const remote = await callAppsScript('getPortfolioData', []);
+        if (remote && remote.profile) {
+          // Hanya timpa field yang belum di-override user lokal
+          const hasLocalOverride = Boolean(localStorage.getItem(STORAGE_PROFILE_KEY));
+          if (!hasLocalOverride) {
+            activeProfile = { ...activeProfile, ...remote.profile };
+            activeProfile.initials = getInitials(activeProfile.name);
+            renderProfile();
+          }
+        }
+        if (remote && Array.isArray(remote.projects) && remote.projects.length) {
+          activeProjects = remote.projects;
+          renderProjects(activeFilter);
+        }
+        if (remote && Array.isArray(remote.experience) && remote.experience.length) {
+          activeExperience = remote.experience;
+          renderExperience();
+        }
+        setDataSourceBadge('remote', 'Apps Script Live');
+      } catch (err) {
+        setDataSourceBadge('error', 'Local Fallback');
+      }
+
+      if (APP_CFG.ENABLE_REMOTE_SLA_LOG) {
+        try {
+          const remoteLogs = await callAppsScript('getSlaLogs', []);
+          if (Array.isArray(remoteLogs) && remoteLogs.length) {
+            simLogs = remoteLogs.map(r => ({
+              id: r.id || Date.now(),
+              title: r.title,
+              category: r.category || 'IT Ticket',
+              code: r.code || 'P3',
+              label: r.label || 'Medium',
+              sla: r.sla || '',
+              badge: badgeClassForCode(r.code),
+              time: r.timestamp || ''
+            }));
+            renderSimLogs();
+          }
+        } catch (_) {}
+      }
+    }
+
+    // Inisialisasi
+    renderProfile();
+    renderKPIs();
+    renderTechStack();
+    renderServices();
+    renderProjects('Semua');
+    renderExperience();
+    renderBackground();
+    updateSimPreview();
+    renderSimLogs();
+    hydrateFromBackend();
+  </script>
+</body>
+</html>

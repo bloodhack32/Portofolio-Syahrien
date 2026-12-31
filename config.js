@@ -14,7 +14,7 @@
  * };
  */
 window.PORTFOLIO_CONFIG = {
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxdbttY26XIm_rsTvst2qnXO292Cn1DRF9_PtmbxlUVJgGrZ4VrEc5riE-rJqJkgcEn/exec',
   ENABLE_REMOTE_DATA: true,
   ENABLE_REMOTE_SLA_LOG: false
 };
